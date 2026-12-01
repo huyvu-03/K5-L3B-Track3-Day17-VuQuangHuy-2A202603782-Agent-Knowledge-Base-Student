@@ -126,20 +126,25 @@ Với `q11` về phụ thuộc khi xuất PDF, GraphRAG dùng hai bước mở r
 
 ## 7. Benchmark
 
-Dán bảng chính từ `out/benchmark.md`:
+Kết quả từ `out/benchmark.md` cho 6 hệ thống trên cùng 25 câu. Điểm trung bình dùng thang 0, 0,5 và 1.
 
-| system | accuracy | gold-page recall | latency (s) | LLM calls | tokens in / out | cost / q (USD) | errors |
-|---|---|---|---|---|---|---|---|
+| Hệ thống | Điểm TB | Recall trang chuẩn | Độ trễ (giây) | Lượt gọi LLM | Token vào / ra | USD / câu | Lỗi |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `closed_book` | 28% | 0% | 2,50 | 1,0 | 52 / 76 | 0,0001 | 0 |
+| `flat` | 96% | 93% | 1,81 | 1,0 | 1.005 / 64 | 0,0002 | 0 |
+| `agentic` | 94% | 92% | 10,64 | 2,2 | 1.760 / 1.398 | 0,0007 | 0 |
+| `wiki` | 92% | 89% | 1,37 | 1,0 | 961 / 28 | 0,0002 | 0 |
+| `graph` | 86% | 93% | 2,13 | 1,0 | 2.517 / 65 | 0,0004 | 0 |
+| `hybrid` | 84% | 98% | 1,79 | 1,0 | 2.572 / 61 | 0,0004 | 0 |
 
-1. Hệ thống thắng ở từng loại câu, và vì sao (1–2 câu cụ thể làm dẫn chứng): …
-2. Recall có giải thích được accuracy không? Trường hợp recall cao mà vẫn sai: …
-3. Điểm hoà vốn của wiki / graph (cách tính và kết quả): …
-4. Kiểm tra tay 5 câu: đồng ý với judge …/5. Thiên lệch có thể có khi judge cùng model với generator: …
+1. **Theo loại câu.** Theo điểm của mô hình chấm, `flat` dẫn đầu ở `single_hop` (96%) và đồng hạng với `agentic` ở `multi_hop` (100%). `flat`, `agentic` và `wiki` đồng hạng ở `aggregation` (100%). Cả năm hệ thống có truy hồi đạt 100% ở `cross_component` và `unanswerable`. `wiki` dẫn đầu ở `conflict`: ở `q11`, wiki nêu được hai tuyên bố trái ngược, trong khi flat chỉ nêu phía yêu cầu PDFKit. Điểm 100% của wiki ở `aggregation` cần được xem lại vì wiki từ chối trả lời `q07` nhưng vẫn được chấm 1.
+2. **Recall và điểm trả lời.** `hybrid` có recall cao nhất (98%) và điểm trung bình 84%. Ở `q11`, `flat` và `graph` đều tìm đủ 3 trang chuẩn nhưng chỉ được 0,5. Phép đo ở mục 6 cho thấy cả hai bỏ sót đoạn nói trình ghi PDF được tích hợp sẵn.
+3. **Điểm hòa vốn so với flat.** Chia chi phí lập chỉ mục cho phần phí tiết kiệm trung bình mỗi câu, dùng số liệu trước khi làm tròn theo bảng. Wiki tiết kiệm 0,0000272 USD/câu (0,0001888 − 0,0001616), nên cần khoảng **7.971 câu** để bù 0,2168 USD. Graph tốn khoảng 0,0004184 USD/câu, cao hơn flat, nên không có điểm hòa vốn theo các mức phí đo được.
+4. **Đối chiếu thủ công năm câu.** Bản kiểm tra để duyệt đồng ý với mô hình chấm ở **4/5** trường hợp. `flat/q01` nêu đúng API (1), `graph/q11` chỉ nêu một phía (0,5), `hybrid/q23` nêu đúng cơ chế và bố cục Lens (1), và `agentic/q24` từ chối đúng (1). Với `wiki/q14`, mô hình chấm cho 1 dù câu trả lời từ chối và tài liệu có đáp án. Điểm đối chiếu là 0. Dùng cùng mô hình để sinh và chấm có thể ưu ái cách diễn đạt quen thuộc hoặc câu trả lời dài. Năm mẫu chưa đủ để đo các thiên lệch này.
+5. **Khoảng tin cậy bootstrap 95%.** Lấy mẫu có hoàn lại 25 câu theo cặp 1.000 lần, với seed 42. Chênh lệch `wiki − flat` là −4 điểm phần trăm (khoảng [−12, +4]), nên dữ liệu chưa phân biệt rõ hai hệ thống. Chênh lệch `graph − flat` là −10 điểm phần trăm (khoảng [−20, −4]) theo điểm của lần chạy này.
 
-Giới hạn của kết quả (cỡ mẫu, số lần chạy, giá token có thật hay placeholder): …
+**Giới hạn.** Chỉ có 25 câu và một lần chạy cho mỗi cặp hệ thống–câu hỏi. Nhóm `conflict` chỉ có một câu. Điểm phụ thuộc vào `gpt-4o-mini` và có lỗi chấm như `q14`. Chi phí là ước tính theo đơn giá đã cấu hình, lần lượt 0,15 / 0,60 USD cho mô hình mạnh và 0,05 / 0,40 USD cho mô hình nhanh trên một triệu token vào / ra. Phí chấm không nằm trong phí trả lời mỗi câu.
 
 ## 8. Khuyến nghị
 
-> *"Với một bộ tài liệu SDK thật của công ty, tôi sẽ chọn … vì …"*
-
-(3–5 câu, dựa trên số liệu ở mục 7.)
+Với bộ tài liệu SDK tương tự, tôi sẽ triển khai flat RAG trước vì đạt 96% điểm trung bình, dùng một lượt gọi mỗi câu và không cần bước lập chỉ mục bằng LLM. Tôi sẽ thử thêm wiki cho các chủ đề có tài liệu dễ mâu thuẫn, vì wiki xử lý được `q11` trong khi flat chọn một phía. Trước khi quyết định mở rộng, tôi sẽ bổ sung câu hỏi về mâu thuẫn và đối chiếu thêm điểm chấm với người đọc. Trong lần chạy này, độ bao phủ trang cao hơn của hybrid chưa chuyển thành điểm trả lời cao hơn.
