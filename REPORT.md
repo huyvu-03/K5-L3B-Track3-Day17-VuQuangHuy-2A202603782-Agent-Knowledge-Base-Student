@@ -99,13 +99,18 @@ Breadcrumb đưa tiêu đề trang và đề mục vào mỗi đoạn, giúp BM2
 
 ## 5. Knowledge graph
 
-| Loại node / quan hệ | Số lượng | Lớp |
-|---|---|---|
-| … | … | … |
+Đồ thị từ 110 trang có **1.229 nút** và **4.506 cạnh có hướng**.
 
-- Tỉ lệ triple bị loại: sai ontology …%, sai evidence …%.
-- 3 triple hữu ích nhất: …
-- 1 triple sai lọt qua bộ lọc, và vì sao lọt: …
+| Lớp | Nút tạo mới theo loại | Cạnh theo quan hệ |
+|---|---|---|
+| Từ metadata | 441 nút gồm `Page` 110, `Section` 11, `Symbol` 266, `Object` 54 | 1.242 cạnh gồm `IN_SECTION` 110, `NEXT` 95, `LINKS_TO` 347, `MENTIONS` 434, `MEMBER_OF` 256 |
+| Trích xuất bằng LLM | 788 nút gồm `Feature` 142, `Method` 92, `Option` 153, `Event` 33, `Library` 69, `Mode` 17, `Component` 80, `Value` 202 | 983 cạnh gồm `REQUIRES` 164, `CONFIGURED_BY` 369, `DEFAULT_IS` 159, `ALTERNATIVE_TO` 64, `REPLACED_BY` 26, `INCOMPATIBLE_WITH` 47, `IGNORES` 29, `PART_OF` 125 |
+| Suy ra từ đồ thị | 0 nút mới | 2.281 cạnh gồm `MENTIONED_IN` 1.341 và `RELATED` 940 |
+
+- **Kiểm tra bộ ba.** Trong 1.009 ứng viên, bộ lọc giữ 983 và loại 26. Có 11 ứng viên dùng quan hệ không hợp lệ (1,09%) và 15 ứng viên có trích dẫn không đạt yêu cầu (1,49%).
+- **Ba bộ ba hữu ích.** `map mode —REQUIRES→ Leaflet` và `PDF export —REQUIRES→ PDFKit` đều có căn cứ trong trang *Security*. Bộ ba thứ hai lưu lại tuyên bố của nguồn để đối chiếu với trang *PDF Export* ở mục 4. `view3d —INCOMPATIBLE_WITH→ map mode` có căn cứ trong trang *3D View*, nơi ghi rằng `view3d` bị bỏ qua khi hiển thị bản đồ.
+- **Bộ ba sai lọt qua.** `chart.foreground —REQUIRES→ chart.setProperties` trích một dòng liệt kê các hàm chính của ví dụ *Advanced Node Styles*. Dòng này có thật và `REQUIRES` là quan hệ hợp lệ, nên bộ ba qua bộ lọc. Nội dung trích dẫn chỉ cho thấy hai hàm cùng xuất hiện trong ví dụ và không chứng minh quan hệ phụ thuộc.
+- **Chi phí lập chỉ mục.** 110 lượt gọi LLM, 138.431 token đầu vào, 59.084 token đầu ra và chi phí ước tính 0,0562 USD theo đơn giá đã cấu hình.
 
 ## 6. GraphRAG
 
