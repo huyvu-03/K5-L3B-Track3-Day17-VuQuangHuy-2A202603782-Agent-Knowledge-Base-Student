@@ -90,8 +90,12 @@ Breadcrumb đưa tiêu đề trang và đề mục vào mỗi đoạn, giúp BM2
 
 ## 4. Compiled wiki
 
-- Dòng `CONFLICT:` tìm được (trích nguyên văn) và kết quả kiểm tra trên trang gốc: …
-- Chi phí index wiki (`out/index_costs.json`): … lời gọi, … token vào / … token ra.
+- Dòng trích nguyên văn từ `data/wiki/export.md`:
+
+  > CONFLICT: PDF export is built into Nexus with no extra dependencies [graph-nexus-features-pdf-export] vs Using PDF export requires importing PDFKit and optionally SVG-to-PDFKit as third-party plugins [graph-nexus-about-security].
+
+- **Đối chiếu nguồn.** Mục *Dependencies* của trang *PDF Export* nói trình ghi PDF được tích hợp sẵn. Trang *Security* nói tính năng xuất PDF cần PDFKit và có thể dùng thêm SVG-to-PDFKit. Trang *Platforms and Dependencies* cũng nêu rằng tính năng xuất PDF dùng PDFKit. Đây là mâu thuẫn về cùng một tính năng. Dòng cảnh báo riêng về thư viện lõi và plugin tùy chọn nói về hai phạm vi khác nhau.
+- **Chi phí lập chỉ mục.** Lần dựng đầy đủ xử lý 110 trang, đánh dấu 16 trang gần trùng và tạo 22 bài wiki. Theo `out/index_costs.json`, quy trình ghi nhận 166 lượt gọi mô hình, gồm 34 lượt thử lại khi ghi chú trả về rỗng, với 247.441 token đầu vào, 488.967 token đầu ra và chi phí ước tính 0,2168 USD theo đơn giá đã cấu hình. Số liệu gồm các lượt được đọc lại từ bộ nhớ đệm.
 
 ## 5. Knowledge graph
 
