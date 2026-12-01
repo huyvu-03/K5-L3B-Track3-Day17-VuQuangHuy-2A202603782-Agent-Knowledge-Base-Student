@@ -43,11 +43,40 @@
 
 ## 2. Chunking, BM25, flat RAG
 
-| Câu hỏi | Gold page | `fixed` top-6 có gold? | `heading` top-6 có gold? |
-|---|---|---|---|
-| … | … | … | … |
+So sánh bằng BM25 với 6 đoạn xếp hạng cao nhất. Mỗi ô ghi số trang chuẩn tìm được trên tổng số trang chuẩn của câu hỏi. Hai câu không có trang chuẩn (`q24`, `q25`) được loại khỏi phép đo. Khi đối chiếu trên Windows, chỉ dùng tên tệp trong mã trang.
 
-Vì sao breadcrumb và tokenizer tách `camelCase` giúp BM25?
+| Câu hỏi | Trang chuẩn | `fixed` top 6 | `heading` top 6 |
+|---|---|---|---|
+| `q01` | `graph-nexus-integrations-webgl` | Có (1/1) | Có (1/1) |
+| `q02` | `graph-nexus-integrations-webgl` | Có (1/1) | Có (1/1) |
+| `q03` | `graph-nexus-basics-layout-basics` | Có (1/1) | Có (1/1) |
+| `q04` | `graph-nexus-basics-combos`, `graph-nexus-basics-layout-basics` | Có (2/2) | Có (2/2) |
+| `q05` | `graph-nexus-features-self-links` | Có (1/1) | Có (1/1) |
+| `q06` | `graph-nexus-features-self-links`, `graph-nexus-features-graph-centrality` | Có (2/2) | Có (2/2) |
+| `q07` | `graph-nexus-features-graph-centrality` | Có (1/1) | Có (1/1) |
+| `q08` | `graph-nexus-basics-map-mode` | Có (1/1) | Có (1/1) |
+| `q09` | `graph-nexus-basics-map-mode`, `graph-nexus-basics-combos` | Có (1/2) | Có (1/2) |
+| `q10` | `graph-nexus-features-3d-view`, `graph-nexus-basics-map-mode` | Có (1/2) | Có (1/2) |
+| `q11` | `graph-nexus-features-pdf-export`, `graph-nexus-about-security`, `graph-nexus-integrations-third-party-libraries` | Có (2/3) | Có (3/3) |
+| `q12` | `graph-nexus-features-pdf-export` | Có (1/1) | Có (1/1) |
+| `q13` | `graph-nexus-timeline-js-migration` | Có (1/1) | Có (1/1) |
+| `q14` | `graph-nexus-timeline-react-migration`, `graph-nexus-timeline-js-migration` | Có (2/2) | Có (2/2) |
+| `q15` | `graph-nexus-features-3d-view` | Có (1/1) | Có (1/1) |
+| `q16` | `graph-nexus-features-aggregate-links` | Có (1/1) | Có (1/1) |
+| `q17` | `graph-nexus-features-aggregate-links`, `graph-nexus-about-alpha-beta-features` | Có (2/2) | Có (2/2) |
+| `q18` | `graph-nexus-about-deprecation-process`, `graph-nexus-installing-upgrading` | Có (1/2) | Có (1/2) |
+| `q19` | `graph-nexus-installing-upgrading` | Có (1/1) | Có (1/1) |
+| `q20` | `graph-nexus-installing-upgrading` | Có (1/1) | Có (1/1) |
+| `q21` | `graph-nexus-integrations-webgl` | Có (1/1) | Có (1/1) |
+| `q22` | `graph-nexus-features-aggregate-links` | Có (1/1) | Có (1/1) |
+| `q23` | `graph-nexus-about-performance`, `graph-nexus-basics-combos`, `graph-nexus-basics-layout-basics` | Có (3/3) | Có (3/3) |
+| **Số câu tìm được ít nhất một trang chuẩn** | | **23/23** | **23/23** |
+
+Ở `q11`, `heading` tìm đủ 3 trang chuẩn, còn `fixed` tìm được 2 trang. Trang `graph-nexus-features-pdf-export` đứng thứ 6 với `heading` và nằm ngoài top 6 với `fixed`.
+
+**Nhận xét.** Hai cách chia đoạn đều tìm được ít nhất một trang chuẩn ở 23/23 câu. Tuy nhiên, ở `q11`, cách chia theo tiêu đề tìm đủ 3 trang chuẩn, còn cách chia theo độ dài cố định tìm được 2 trang. Kết quả này cho thấy chỉ đếm số câu có ít nhất một trang chuẩn có thể bỏ qua khác biệt về mức độ bao phủ nguồn.
+
+Breadcrumb đưa tiêu đề trang và đề mục vào mỗi đoạn, giúp BM25 khớp các từ khóa chủ đề ngay cả khi phần nội dung không lặp lại chúng. Tokenizer giữ dạng tên API viết liền và tách thêm các thành phần, chẳng hạn `webGLSupport` thành `web`, `gl` và `support`. Nhờ đó, BM25 có thể khớp cả tên API lẫn các từ người dùng gõ riêng. Thử nghiệm dùng cùng tokenizer cho cả hai cách chia đoạn nên chưa đo riêng tác động của tokenizer hoặc breadcrumb.
 
 ## 3. Agentic loop
 
