@@ -114,8 +114,15 @@ Breadcrumb đưa tiêu đề trang và đề mục vào mỗi đoạn, giúp BM2
 
 ## 6. GraphRAG
 
-- q11: trang nào lọt vào subgraph? So với top-6 của flat: …
-- Bỏ hub cut-off thì sao (số node, chất lượng câu trả lời): …
+Với `q11` về phụ thuộc khi xuất PDF, GraphRAG dùng hai bước mở rộng. Ba trang chuẩn (*PDF Export*, *Security* và *Platforms and Dependencies*) đều nằm trong đồ thị con và được dẫn trong ngữ cảnh ở cả hai cấu hình. Danh sách đầy đủ được lưu trong `out/part6_q11.json`.
+
+| Cấu hình GraphRAG | Nút | Cạnh | Trang trong đồ thị con | Trang chuẩn trong ngữ cảnh | Token ngữ cảnh (ước tính) |
+|---|---:|---:|---:|---:|---:|
+| Ngưỡng bậc 40 | 280 | 666 | 63 | 3/3 | 2.315 |
+| Bỏ ngưỡng | 615 | 1.770 | 100 | 3/3 | 2.315 |
+
+- **So với flat.** Sáu đoạn đầu của flat lần lượt thuộc *Platforms and Dependencies*, *Security*, *Architecture*, `graph-nexus`, *Chart Export* và *PDF Export*. Flat cũng tìm được 3/3 trang chuẩn, nhưng đoạn lấy từ *PDF Export* nằm ở mục *Introduction* và thiếu tuyên bố về phụ thuộc trong mục *Dependencies*. Ngữ cảnh GraphRAG dẫn trang này nhưng cũng thiếu tuyên bố đó.
+- **Ảnh hưởng của ngưỡng.** Bỏ ngưỡng làm đồ thị con tăng thêm 335 nút và 1.104 cạnh. Bước xếp hạng vẫn chọn đúng cùng một ngữ cảnh, nên câu trả lời giống hệt. Cả flat, GraphRAG và hybrid đều kết luận cần PDFKit mà bỏ sót mâu thuẫn giữa các nguồn. Ở câu này, tìm thấy đúng trang vẫn có thể bỏ sót đoạn chứa bằng chứng cần thiết.
 
 ## 7. Benchmark
 
