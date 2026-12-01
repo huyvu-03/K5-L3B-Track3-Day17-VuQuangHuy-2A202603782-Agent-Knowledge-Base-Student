@@ -80,13 +80,13 @@ Breadcrumb đưa tiêu đề trang và đề mục vào mỗi đoạn, giúp BM2
 
 ## 3. Agentic loop
 
-| Câu | Số bước | Chuỗi hành động | Dừng vì |
-|---|---|---|---|
-| (dừng ngay bước 1) | | | |
-| (phải `follow_links`) | | | |
-| q24 hoặc q25 | | | |
+| Câu | Lần chạy | Số bước | Chuỗi hành động | Lý do dừng | Lượt gọi LLM (agentic / flat) |
+|---|---|---:|---|---|---:|
+| `q01` | API | 1 | `answer` | Mô hình đánh giá ngữ cảnh đã đủ ngay ở bước đầu. | 2 / 1 |
+| `q10` | Mô hình giả lập (stub) | 3 | `follow_links` → `open_page` → `answer` | Stub trả về quyết định đã đủ ngữ cảnh sau khi mở trang. | 4 / 1 |
+| `q24` | API | 3 | `search` → `search` → `search` | Lần tìm cuối lặp lại truy vấn và không thêm bằng chứng. | 4 / 1 |
 
-Agentic tốn thêm bao nhiêu lời gọi LLM / token so với flat?
+Ở `q24`, agentic trả lời “The documentation does not cover this.” So với flat, agentic gọi thêm 1 lượt ở `q01` và 3 lượt ở `q24`. Trace `q10` minh họa nhánh `follow_links` khi quyết định của mô hình được giả lập. Trong các lần chạy API đã lưu, mô hình chưa chọn nhánh này. Các trace ghi số lượt gọi LLM, nên phép so sánh ở đây dựa trên số lượt gọi.
 
 ## 4. Compiled wiki
 
