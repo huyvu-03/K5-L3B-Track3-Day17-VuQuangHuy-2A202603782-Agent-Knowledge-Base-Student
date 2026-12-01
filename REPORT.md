@@ -20,13 +20,26 @@
 
 ## 1. Khám phá corpus
 
-| Section | Số trang |
+| Mục tài liệu | Số trang |
 |---|---|
-| … | … |
+| `about` | 5 |
+| `basics` | 8 |
+| `best-practices` | 7 |
+| `examples` | 13 |
+| `features` | 12 |
+| `graph-nexus` | 3 |
+| `installing` | 10 |
+| `integrations` | 6 |
+| `site` | 1 |
+| `timeline-js` | 24 |
+| `timeline-react` | 21 |
+| **Tổng** | **110** |
 
-Trang dài nhất / ngắn nhất: … · Số cặp gần trùng: … · Top symbol: …
+- **Độ dài phần nội dung Markdown.** Trang ngắn nhất là `examples-teammessages` (105 ký tự). Trang dài nhất là `graph-nexus-timeline-js-api` (41.246 ký tự).
+- **Ký hiệu API theo số trang.** `Chart.load` (12), `Chart.layout` (10), `Chart.foreground` (8), `Chart.expand` (6) và `Chart.merge` (6).
+- **Trang gần trùng.** Có 15 cặp đạt ngưỡng tương đồng Jaccard từ 0,65 trở lên, tính trên tập các cụm ba từ liên tiếp. Cặp có độ tương đồng cao nhất là `graph-nexus-timeline-js-handling-time` và `graph-nexus-timeline-react-handling-time` (0,99).
 
-Nhận xét (2–4 câu): đặc điểm nào làm chunk-level retrieval khó?
+**Nhận xét.** Hai trang *Handling Time* của Timeline JS và Timeline React có độ tương đồng Jaccard 0,99. Với câu hỏi chỉ nhắm đến một framework, các đoạn gần trùng từ cả hai trang có thể cùng xếp hạng cao và chiếm chỗ của những đoạn cung cấp thông tin bổ sung. Đây là giả thuyết cần kiểm tra bằng kết quả truy hồi ở Phần 2.
 
 ## 2. Chunking, BM25, flat RAG
 
